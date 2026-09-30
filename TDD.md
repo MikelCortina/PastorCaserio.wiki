@@ -1,43 +1,41 @@
 <h1>TDD (Technical Design Document)</h1>
 
-<h3>1. Objetivos técnicos</h3>
+<h3>1. Arquitectura de Inteligencia Artificial (El Rebaño)</h3>
+<p>El núcleo técnico del juego es la simulación de comportamiento colectivo integrado con <code>NavMesh</code>. Se divide en dos clases maestras:</p>
 <ul>
-    <li>Desarrollar un sistema de Inteligencia Artificial de <em>Flocking</em> estable, que simule el comportamiento de hasta 80 ovejas[cite: 97].</li>
-    <li>Integrar de forma robusta la IA con el sistema de navegación de Unity (NavMesh)[cite: 100].</li>
-    <li>Crear sistemas de datos para gestionar el bucle de economía y tiempo[cite: 93, 94].</li>
+    <li><strong><code>FlockManager</code>:</strong> El cerebro del sistema. Gestiona el instanciado de ovejas, mantiene los datos globales y calcula el centroide del grupo en cada <em>frame</em> para establecer el punto de gravedad.</li>
+    <li><strong><code>SheepAgent</code>:</strong> Lógica operada a nivel de individuo. Controla la navegación particular, el cálculo de fuerzas locales y la máquina de estados finitos (FSM).</li>
 </ul>
 
-<h3>2. Riesgos técnicos</h3>
+<h3>2. Máquina de Estados (FSM) y Sistema de Arousal</h3>
+<p>Cada <code>SheepAgent</code> opera bajo tres estados base: <code>Grazing</code> (Pastando), <code>Flocking</code> (En rebaño) y <code>Fleeing</code> (Huyendo). Las transiciones tienen histéresis deliberada (añadiendo márgenes a los radios de detección) para evitar un <em>flickering</em> de estados cuando las variables fluctúan rápido.</p>
+<p>El <strong>Arousal</strong> es la métrica emocional central (0.0 a 1.0):</p>
 <ul>
-    <li><strong>Complejidad algorítmica:</strong> El cálculo de los Boids utiliza actualmente un bucle <em>O(n²)</em>, lo cual es crítico para la escalabilidad a más de 80 ovejas[cite: 97, 101].</li>
-    <li><strong>Problemas de NavMesh:</strong> La proyección de destinos durante el estado de huida puede generar puntos inaccesibles si los mapas están fragmentados[cite: 100].</li>
-    <li><strong>Generación de Basura (GC):</strong> El uso de <code>RemoveAll</code> genera picos de Garbage Collection; se debe reemplazar por notificaciones basadas en eventos[cite: 101].</li>
+    <li><strong>Subida y Bajada:</strong> Tiene una subida vertiginosa (reacción inmediata al miedo) pero una caída muy lenta (memoria de trauma residual), lo que evita que el rebaño se calme inmediatamente después de que un lobo desaparece.</li>
+    <li><strong>Contagio Social:</strong> Si una oveja calmada está cerca de una oveja en pánico, absorbe su miedo, creando oleadas emergentes de terror en el rebaño sin necesidad de un controlador central que lo orqueste.</li>
 </ul>
 
-<h3>3. Organización de código (UML)</h3>
-<p>La arquitectura de IA se fundamenta en dos bloques principales[cite: 97]:</p>
+<h3>3. Algoritmo Boids Extendido</h3>
+<p>El sistema <code>CalculateBoids()</code> extiende las tres reglas clásicas de Craig Reynolds sumando variables dinámicas basadas en el estado emocional:</p>
 <ul>
-    <li><strong><code>FlockManager</code>:</strong> Cerebro colectivo. Almacena datos globales y calcula el centroide en cada frame[cite: 97].</li>
-    <li><strong><code>SheepAgent</code>:</strong> Lógica individual. Contiene su propia FSM basada en los estados: <code>Grazing</code>, <code>Flocking</code> y <code>Fleeing</code>[cite: 97].</li>
+    <li><strong>Separación:</strong> Fuerza normalizada e inversamente proporcional a la distancia.</li>
+    <li><strong>Alineación:</strong> Promediada y multiplicada por el nivel de <em>Arousal</em>. Si una oveja entra en pánico, arrastra la dirección general de sus vecinas.</li>
+    <li><strong>Cohesión:</strong> Se desactiva durante el estado de pastoreo para permitir dispersión natural, y se magnifica durante el pánico.</li>
+    <li><strong>DensityStress:</strong> Cuando la aglomeración supera un umbral, se aplica una fuerza repulsiva desde el centro. En estado de pánico, las ovejas toleran menos la densidad y se empujan más fuerte.</li>
+    <li><strong>Radio Dinámico:</strong> El radio de percepción visual (<code>Lerp</code>) crece cuando las ovejas se asustan, amplificando la velocidad de propagación del miedo.</li>
 </ul>
 
-<h3>4. Secciones específicas del proyecto (Sistema de Flocking)</h3>
-<p>El elemento técnico central es la simulación de rebaño, inyectando fuerzas matemáticas[cite: 98, 99]:</p>
+<h3>4. Capas de Fuerza Auxiliares</h3>
 <ul>
-    <li><strong>Sistema de Arousal:</strong> Variable emocional que modula velocidad y comportamiento. Sube rápidamente ante amenazas y cuenta con contagio social[cite: 98].</li>
-    <li><strong>Reglas Boids extendidas:</strong>
-        <ul>
-            <li><em>Separación, Alineación y Cohesión</em>[cite: 98].</li>
-            <li><em>DensityStress:</em> Añade fuerza de dispersión al superar la densidad tolerada[cite: 98].</li>
-            <li><em>Anti-Split:</em> Red de seguridad magnética contra separaciones permanentes del grupo en momentos de pánico[cite: 99].</li>
-            <li><em>Fuerza de Viento y Atracción a comida:</em> Influencias externas en el cálculo direccional[cite: 99].</li>
-        </ul>
-    </li>
-    <li><strong>Alimentación (Idle Wander):</strong> Sistema de prioridades en cascada para encontrar hierba o dispersarse libremente con desviaciones orgánicas[cite: 99].</li>
+    <li><strong>Gravedad (Flock Gravity):</strong> Una atracción suave hacia el centroide para ovejas rezagadas. En estado de pánico, el multiplicador se dispara para aglutinar al rebaño de golpe.</li>
+    <li><strong>Anti-Split:</strong> Sistema de magnetismo de emergencia. Si una oveja supera un radio máximo de separación bajo alto <em>Arousal</em>, sufre una fuerza de retorno forzosa gradual para evitar que el rebaño se divida en grupos huérfanos.</li>
+    <li><strong>Jerarquía de Alimentación (Idle Wander):</strong> Rutina en cascada. El agente busca: 1º Focos de comida activos, 2º Zonas de pasto general, 3º Búsqueda de nuevas celdas, 4º Divagación aleatoria. Este sistema utiliza un registro "lazy" para evitar que múltiples ovejas reserven el mismo spot de hierba generando bloqueos lógicos.</li>
 </ul>
 
-<h3>5. Decisiones de Arquitectura Pendientes</h3>
+<h3>5. Riesgos Técnicos y Backlog de Mejoras</h3>
 <ul>
-    <li>Optimizaciones de <em>Spatial Hashing</em> para solucionar la complejidad <em>O(n²)</em>[cite: 101].</li>
-    <li>Definir e implementar lógicas del viento directas al sistema de fuerzas de Boids[cite: 102].</li>
+    <li><strong>Cuello de botella O(n²):</strong> El cálculo de distancias entre entidades revisa toda la lista. Se vuelve crítico si se superan las 80 ovejas. <em>Solución propuesta:</em> Migrar el sistema a <em>Spatial Hashing</em> o utilizar <code>Physics.OverlapSphere NonAlloc</code> con una máscara de capas dedicada.</li>
+    <li><strong>Garbage Collection Stutters:</strong> Llamadas estructurales como <code>RemoveAll</code> dentro del bucle <code>Update()</code> generan caídas de <em>frames</em>. <em>Solución propuesta:</em> Refactorizar hacia un modelo orientado a eventos (listeners en <code>OnDestroy</code>).</li>
+    <li><strong>Proyección de NavMesh:</strong> Multiplicar el vector de huida puede mandar el punto de destino fuera del mapa jugable en áreas fragmentadas. Requiere validación y muestreo de radio seguro en <code>NavMesh.SamplePosition()</code>.</li>
+    <li><strong>Integración del Viento:</strong> Aún pendiente. Se requiere que las ráfagas climáticas apliquen un vector de fuerza persistente sobre el sumatorio de <code>CalculateBoids()</code>, desviando orgánicamente la dirección de pastoreo.</li>
 </ul>
