@@ -1,6 +1,6 @@
 <h1>Wiki: Pastor del Caserío</h1>
 
-<p>Bienvenido a la documentación oficial del proyecto <strong>Pastor del Caserío</strong>[cite: 91].</p>
+<p>Bienvenido a la documentación oficial del proyecto <strong>Pastor del Caserío</strong>. En este repositorio encontrarás toda la información técnica y de diseño necesaria para el desarrollo de la Vertical Slice.</p>
 
 <h2>Índice</h2>
 <ol>
@@ -16,27 +16,34 @@
 
 <h2 id="informacion-general">Información General</h2>
 <ul>
-    <li><strong>Título del proyecto:</strong> Pastor del Caserío[cite: 91].</li>
-    <li><strong>Descripción breve:</strong> Un juego de simulación, aventura y gestión en el que el jugador asume el rol de un pastor que debe hacer crecer su rebaño de ovejas, enfrentarse a los peligros del entorno y gestionar recursos para reparar un viejo caserío[cite: 91].</li>
-    <li><strong>Género:</strong> Simulación / Aventura / Gestión[cite: 91].</li>
+    <li><strong>Título del proyecto:</strong> Pastor del Caserío</li>
+    <li><strong>Descripción breve:</strong> Un juego en el que empiezas con un pequeño rebaño de ovejas y debes hacerlo crecer mientras reparas tu viejo caserío. Cuidas de tu ganado, lo llevas a pastar a fincas cada vez más alejadas y peligrosas, y conforme avanzas desbloqueas gadgets para enfrentarte a nuevas adversidades.</li>
+    <li><strong>Género:</strong> Simulación / Aventura / Gestión</li>
+    <li><strong>Motor y Plataforma:</strong> Unity (C#) enfocado inicialmente a PC.</li>
 </ul>
 
 <hr>
 
 <h2 id="sobre-el-proyecto">Sobre el proyecto</h2>
 <ul>
-    <li><strong>Objetivos:</strong> Lograr una experiencia inmersiva que combine el cuidado y gestión de un rebaño mediante una IA compleja, con la exploración en el viaje hacia los pastos[cite: 91].</li>
-    <li><strong>Origen de la idea:</strong> Surge de la voluntad de mezclar dinámicas de gestión de granjas con mecánicas de pastoreo activo y aventura[cite: 91].</li>
-    <li><strong>Scope:</strong> El desarrollo principal se centra en establecer el bucle base de gestión y pastoreo[cite: 91, 93]. Se plantea una decisión estructural entre un mundo abierto tipo <em>Metroidvania</em> y un bucle cerrado de niveles lineales[cite: 91], priorizándose la creación de las tres capas del mapa: el caserío (HUB), el pueblo central, y los primeros caminos/fincas[cite: 92].</li>
+    <li><strong>Objetivos de la experiencia:</strong> Lograr una inmersión profunda que combine la tranquilidad de la gestión de una granja con la tensión táctica de proteger a un rebaño vivo. Las ovejas no son recursos inanimados, sino entidades reactivas que exigen atención constante.</li>
+    <li><strong>Estructura del Mundo (Decisión de Diseño):</strong> El equipo debe decidir entre dos enfoques estructurales. El Enfoque A (recomendado) plantea un mundo abierto tipo <em>Metroidvania</em>, donde las zonas se desbloquean progresivamente y el rebaño forma parte de un mundo persistente. El Enfoque B plantea un bucle cerrado de niveles lineales, lo cual reduce la libertad pero facilita la acotación y el pulido del proyecto.</li>
+    <li><strong>Estructura del Mapa:</strong> Se divide en tres grandes capas de interacción:
+        <ul>
+            <li><em>Caserío (HUB):</em> La granja apartada del pueblo. Es el centro de operaciones donde se descansa, avanza el tiempo y se aplican las mejoras estructurales.</li>
+            <li><em>Pueblo:</em> El nodo central y social. Aquí el jugador compra suministros, recoge misiones de los NPCs y vende los recursos obtenidos (lana y leche).</li>
+            <li><em>Caminos y Fincas:</em> Las zonas de juego activo. Caminos llenos de eventos que conectan con fincas de distinta dificultad donde las ovejas deben alimentarse.</li>
+        </ul>
+    </li>
 </ul>
 
 <hr>
 
 <h2 id="calendarizacion">Calendarización</h2>
-<p>El plan de desarrollo técnico y de diseño se divide en las siguientes fases:</p>
+<p>El plan de desarrollo se divide en fases secuenciales orientadas a validar primero los sistemas más complejos:</p>
 <ul>
-    <li><strong>Fase 1 - Prototipado Base e IA:</strong> Implementación del sistema de IA del rebaño (<em>Boids</em>, NavMesh) y controles de pastoreo[cite: 97, 100].</li>
-    <li><strong>Fase 2 - Entorno y Mundo:</strong> Creación del Caserío, Pueblo y la primera Finca conectada por su camino[cite: 92].</li>
-    <li><strong>Fase 3 - Economía y Bucle:</strong> Implementación del sistema de recursos (leche, lana, dinero), mecánicas de mejora en el caserío y avance del tiempo[cite: 93, 94].</li>
-    <li><strong>Fase 4 - Sistemas Auxiliares:</strong> Integración del clima (viento, lluvia)[cite: 95], ciclo día/noche[cite: 96], depredadores (lobos)[cite: 101] y misiones secundarias[cite: 95].</li>
+    <li><strong>Fase 1 - Prototipado Base e IA (Semanas 1-2):</strong> Desarrollo del <em>FlockManager</em> y <em>SheepAgent</em>. Implementación del sistema de <em>Boids</em> extendido, NavMesh, contagio de emociones (<em>Arousal</em>) y la máquina de estados de las ovejas (pastar, agruparse, huir).</li>
+    <li><strong>Fase 2 - Entorno y Bucle de Navegación (Semana 3):</strong> Creación de las tres capas del mapa (Caserío, Pueblo, Finca básica). Implementación del viaje de ida y vuelta, y la condición de victoria de la finca (consumir toda la hierba).</li>
+    <li><strong>Fase 3 - Economía y Mejoras (Semana 4):</strong> Integración de la recolección de lana y leche. Creación de la tienda del pueblo y las mecánicas de inversión en el caserío (construcción de vallas, cobertizos y caseta del perro).</li>
+    <li><strong>Fase 4 - Sistemas Auxiliares y Peligros (Semanas 5-6):</strong> Integración del sistema climático (viento que empuja, lluvia que limita zonas), el ciclo de día y noche, la aparición táctica de los depredadores (lobos) y el tablón de misiones secundarias.</li>
 </ul>
