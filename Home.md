@@ -3,129 +3,130 @@
 <h2>Secciones Generales</h2>
 
 <h3>1. Título y Descripción Breve</h3>
-<p><strong>Título:</strong> Pastor del Caserío.</p>
-<p><strong>Descripción:</strong> Videojuego de simulación, aventura y gestión en el que el jugador asume el rol de un pastor que debe hacer crecer su rebaño de ovejas y restaurar un viejo caserío. La aventura intercala la gestión de recursos con la supervivencia y protección del rebaño frente a peligros y adversidades climáticas en distintas fincas.</p>
+<p><strong>Título:</strong> Pastor del Caserío[cite: 96].</p>
+<p><strong>Descripción:</strong> Videojuego de aventura y gestión donde juegas como un pastor que debe hacer crecer su rebaño de ovejas y arreglar un viejo caserío[cite: 96]. El juego mezcla la gestión de tus recursos con la necesidad de proteger a los animales frente a peligros y adversidades del clima en diferentes zonas[cite: 96].</p>
 
 <h3>2. Sobre el proyecto</h3>
 <ul>
-    <li><strong>Objetivos:</strong> Integrar mecánicas de gestión de recursos con un sistema profundo y orgánico de comportamiento de inteligencia artificial (IA) de rebaños (Flocking).</li>
-    <li><strong>Scope:</strong> El desarrollo central se basa en la programación del comportamiento emergente del rebaño (Boids) y un bucle de juego claro. Se encuentra pendiente de decidir si la estructura global será un bucle cerrado (niveles lineales) para acotar el desarrollo, o un mundo abierto (Metroidvania) para mayor inmersión narrativa.</li>
+    <li><strong>Objetivos:</strong> Unir mecánicas clásicas de gestión de recursos con un sistema de inteligencia artificial muy cuidado, donde las ovejas se comporten y muevan juntas de manera natural, como un rebaño real[cite: 96, 102].</li>
+    <li><strong>Alcance (Scope):</strong> El desarrollo principal se centra en programar cómo actúan las ovejas en grupo y en tener un ciclo de juego muy claro[cite: 96]. Está pendiente decidir si el mapa será un mundo abierto (para dar más libertad de exploración) o si estará dividido en niveles separados (para que el desarrollo sea más fácil y rápido)[cite: 96].</li>
 </ul>
 
 <hr>
 
-<h1>GDD: Game Design Document</h1>
+<h1>GDD: Documento de Diseño del Juego</h1>
 
-<h2>1. Overview</h2>
-<p>El juego combina el cuidado y pastoreo del ganado con la recolección de recursos. El jugador comienza en un caserío apartado que sirve de base de operaciones y debe viajar a través de un pueblo central hacia diversas fincas. Durante el trayecto y la estancia, el rebaño está expuesto a depredadores, clima y estrés, factores que el jugador debe gestionar mediante posicionamiento y el uso de mejoras o gadgets.</p>
+<h2>1. Resumen General (Overview)</h2>
+<p>El juego combina el pastoreo de animales con la recolección de recursos[cite: 96]. Empiezas en un caserío que sirve como tu base de operaciones segura[cite: 97]. Desde allí, viajas a través del pueblo hacia distintos campos de pasto[cite: 97]. Durante el viaje y mientras las ovejas comen, debes protegerlas de los lobos, del clima y evitar que se estresen, usando herramientas y colocando bien a tu personaje[cite: 96, 97].</p>
 
-<h2>2. Project pillars</h2>
+<h2>2. Pilares del Proyecto</h2>
 <ul>
-    <li><strong>Gestión y Progresión:</strong> La economía y la reparación del caserío dependen directamente del bienestar del rebaño (felicidad) y de la optimización del tiempo de pastoreo.</li>
-    <li><strong>Comportamiento Emergente:</strong> El rebaño no se controla directamente; reacciona de forma orgánica al entorno, al clima y a las amenazas a través de un sistema de contagio emocional y reglas de Flocking.</li>
-    <li><strong>Exploración y Riesgo:</strong> Los viajes hacia fincas más alejadas representan un peligro mayor, pero ofrecen mejores recursos y misiones secundarias.</li>
+    <li><strong>Gestión y Progreso:</strong> El dinero y los materiales para arreglar tu caserío dependen directamente de lo felices que estén tus ovejas y de aprovechar al máximo el tiempo que pasan comiendo[cite: 98, 99].</li>
+    <li><strong>Comportamiento Natural:</strong> No controlas a las ovejas con un mando[cite: 102]. Ellas actúan por su cuenta según lo que pase a su alrededor: buscan comida, huyen de las amenazas y se contagian el miedo entre ellas[cite: 102, 103].</li>
+    <li><strong>Exploración y Riesgo:</strong> Llevar a las ovejas a los prados más lejanos es más peligroso, pero allí encontrarás mejores recursos y misiones secundarias[cite: 96, 98].</li>
 </ul>
 
-<h2>3. Project flow</h2>
-<p>El bucle central del juego se divide en un ciclo claro de viaje y gestión:</p>
+<h2>3. Ciclo de Juego (Project Flow)</h2>
+<p>El juego se divide en una rutina muy clara que repetirás constantemente[cite: 98]:</p>
 <ol>
-    <li><strong>Caserío (HUB):</strong> Pantalla de preparación, gestión de mejoras y avance temporal.</li>
-    <li><strong>Pueblo:</strong> Zona central (nodo) para comprar suministros, aceptar misiones (retos) y vender recursos.</li>
-    <li><strong>Viaje a la Finca:</strong> Trayecto a través de caminos que funcionan como espacio de aventura, donde ocurren eventos aleatorios y encuentros.</li>
-    <li><strong>Estancia y Pastoreo:</strong> El rebaño debe consumir toda la hierba disponible mientras el jugador lo protege de depredadores y del clima.</li>
-    <li><strong>Vuelta a casa (Fase en evaluación):</strong> Trayecto de regreso para asegurar los recursos obtenidos.</li>
+    <li><strong>Caserío (Tu base):</strong> Es la pantalla donde te preparas, compras mejoras para la granja y dejas que pase el tiempo[cite: 97, 98].</li>
+    <li><strong>Pueblo:</strong> Una zona intermedia para comprar objetos, aceptar misiones de los vecinos y vender tu lana o leche[cite: 97, 98].</li>
+    <li><strong>Viaje al prado:</strong> El camino hacia los pastos es una aventura en sí misma donde pueden ocurrir eventos sorpresa[cite: 98].</li>
+    <li><strong>Pastoreo:</strong> Las ovejas deben comerse toda la hierba disponible mientras tú vigilas que no les pase nada[cite: 98].</li>
+    <li><strong>Vuelta a casa (Por decidir):</strong> Se está evaluando si añadir el viaje de regreso como parte del reto para asegurar lo que has conseguido[cite: 98].</li>
 </ol>
 
-<h2>4. Features y sistemas</h2>
+<h2>4. Características y Sistemas</h2>
 
 <h3>4.1 Economía y Recursos</h3>
 <ul>
-    <li><strong>Felicidad del Rebaño:</strong> Una barra global oculta afectada por la alimentación, el estrés (huida de lobos) y el clima. Determina la calidad de la lana generada.</li>
-    <li><strong>Lana y Leche:</strong> La lana se genera pasivamente a lo largo de varios viajes y se utiliza para dar grandes saltos de progreso. La leche se recolecta a diario (dependiendo de la hierba consumida) y se usa para comprar herramientas menores.</li>
+    <li><strong>Felicidad del Rebaño:</strong> Hay un medidor oculto de felicidad que baja si las ovejas pasan hambre, se asustan huyendo de los lobos o sufren mal tiempo[cite: 99]. Si son felices, darán mejor lana[cite: 99].</li>
+    <li><strong>Lana y Leche:</strong> La lana tarda varios viajes en crecer y sirve para conseguir mucho dinero de golpe[cite: 99]. La leche se recoge a diario (dependiendo de cuánta hierba hayan comido) y sirve para comprar herramientas pequeñas o para el día a día[cite: 99].</li>
 </ul>
 
 <h3>4.2 Sistema de Misiones</h3>
 <ul>
-    <li><strong>Retos (Misiones de NPC):</strong> Se activan interactuando con los habitantes del pueblo (ej. Egoitz) y se completan durante la visita a los caminos y fincas.</li>
-    <li><strong>Coleccionables:</strong> Objetos dispersos que incentivan la exploración. Se entregan automáticamente al NPC correspondiente a cambio de recompensas.</li>
+    <li><strong>Retos de los vecinos:</strong> Son tareas que te piden los habitantes del pueblo (como Egoitz) y que debes cumplir mientras estás fuera cuidando a las ovejas[cite: 100].</li>
+    <li><strong>Coleccionables:</strong> Objetos escondidos por el mapa que te animan a explorar[cite: 100]. Si los encuentras, puedes dárselos a ciertos personajes a cambio de un premio[cite: 100].</li>
 </ul>
 
-<h3>4.3 Sistema de Clima y Entorno</h3>
+<h3>4.3 Sistema de Clima</h3>
 <ul>
-    <li><strong>Viento y Lluvia:</strong> El clima es una mecánica activa. El viento empuja físicamente al rebaño, mientras que la lluvia las obliga a buscar zonas a cubierto, limitando las áreas de pasto disponibles. Está pendiente de evaluación técnica si será fijo por nivel o dinámico.</li>
+    <li><strong>Viento y Lluvia:</strong> El clima afecta directamente a la partida. El viento empuja físicamente a las ovejas en la dirección en la que sopla[cite: 100]. La lluvia hace que las ovejas busquen zonas techadas, impidiendo que coman en ciertas partes del prado[cite: 100]. Falta decidir si el clima será fijo en cada nivel o si cambiará por sorpresa[cite: 101].</li>
 </ul>
 
-<h2>5. Tutorialización + Accesibilidad</h2>
-<p>Para facilitar la legibilidad sin necesidad de indicadores intrusivos en pantalla (HUD), la IA de las ovejas proyecta <strong>arquetipos de comportamiento visuales</strong> claramente distinguibles para el jugador:</p>
+<h2>5. Aprendizaje visual (Accesibilidad)</h2>
+<p>Para no llenar la pantalla de textos y barras de energía, las ovejas actuarán de una forma muy visual para que sepas qué les pasa con solo mirarlas[cite: 105]:</p>
 <ul>
-    <li><strong>Rebaño en calma:</strong> Ovejas dispersas pastando lentamente (zona segura).</li>
-    <li><strong>Rebaño alerta:</strong> Agrupamiento y aumento de velocidad por detección del jugador o peligro lejano.</li>
-    <li><strong>Huida en masa:</strong> Velocidad máxima y cohesión de pánico ante un peligro inmediato.</li>
-    <li><strong>Trauma residual:</strong> Agrupamiento nervioso mientras se relajan tras una huida.</li>
+    <li><strong>Tranquilas:</strong> Comen separadas unas de otras y caminan despacio. Significa que la zona es segura[cite: 105].</li>
+    <li><strong>Alerta:</strong> Se agrupan y caminan un poco más rápido si sienten que hay algo extraño cerca[cite: 105].</li>
+    <li><strong>Pánico:</strong> Corren a toda velocidad y se pegan mucho unas a otras para huir de un peligro inminente[cite: 105].</li>
+    <li><strong>Nerviosas:</strong> Se quedan muy juntas y alteradas después de un susto, hasta que se calman poco a poco[cite: 105].</li>
 </ul>
 
-<h2>6. Objetivos usuario</h2>
+<h2>6. Objetivos del Jugador</h2>
 <ul>
-    <li>El objetivo inmediato en cada nivel (Finca) es lograr que las ovejas coman toda la hierba disponible de forma segura.</li>
-    <li>El objetivo a largo plazo es reinvertir los recursos generados para reparar el caserío (vallas, caseta del perro, cobertizo) y sostener a un rebaño cada vez mayor.</li>
+    <li><strong>A corto plazo:</strong> En cada viaje, tu objetivo es lograr que las ovejas coman toda la hierba disponible sin que los lobos se las coman a ellas[cite: 98].</li>
+    <li><strong>A largo plazo:</strong> Usar el dinero ganado para arreglar el caserío (construir vallas nuevas, un cobertizo, una caseta para el perro) y poder mantener a un rebaño cada vez más grande[cite: 96, 98].</li>
 </ul>
 
 <h2>7. Controles</h2>
-<p><em>(Esta sección se retroalimentará con el diseño de control del pastor. Se recomienda implementar mecánicas activas relacionadas con un Perro Pastor para dotar al jugador de control táctico sobre la agrupación y detención de la IA del rebaño).</em></p>
+<p><em>(Esta sección se completará cuando diseñemos exactamente qué botones usará el pastor. Se recomienda añadir la opción de tener un Perro Pastor para que el jugador pueda darle órdenes sencillas a las ovejas, como agruparse o detenerse)</em>[cite: 107].</p>
 
 <hr>
 
-<h1>TDD: Technical Design Document</h1>
+<h1>TDD: Documento de Diseño Técnico</h1>
+<p><em>(Esta sección explica cómo se va a construir el juego por dentro).</em></p>
 
-<h2>1. Objetivos técnicos</h2>
+<h2>1. Objetivos Técnicos</h2>
 <ul>
-    <li>Diseñar y programar un sistema robusto de IA colectiva (Flocking / Boids) capaz de gestionar las variables emocionales y físicas del rebaño de forma orgánica.</li>
-    <li>Garantizar una navegación fluida en terrenos complejos mediante la correcta integración del NavMesh de Unity.</li>
+    <li>Crear un sistema de Inteligencia Artificial (IA) donde las ovejas se muevan juntas de forma creíble, reaccionando a las emociones y a los obstáculos de forma natural[cite: 102].</li>
+    <li>Asegurar que las ovejas sepan moverse por el mapa sin chocarse contra los árboles o quedarse atascadas en las paredes[cite: 105].</li>
 </ul>
 
-<h2>2. Riesgos técnicos</h2>
+<h2>2. Riesgos Técnicos</h2>
 <ul>
-    <li><strong>Rendimiento Crítico:</strong> El cálculo actual del centroide y fuerzas Boids tiene una complejidad de <em>O(n²)</em> evaluada en cada <em>frame</em>, lo que limita el número de entidades simultáneas.</li>
-    <li><strong>Atascos en NavMesh:</strong> Durante el estado de huida rápida, la proyección de destinos combinados puede enviar al agente fuera de los límites del NavMesh, atascando al rebaño en terrenos muy fragmentados.</li>
+    <li><strong>Problemas de Rendimiento:</strong> El sistema de las ovejas hace cálculos matemáticos muy pesados para saber a qué distancia están unas de otras[cite: 102]. Si hay demasiadas ovejas, el juego podría ir lento[cite: 106].</li>
+    <li><strong>Atascos en el mapa:</strong> Cuando las ovejas huyen muy rápido, el sistema podría calcular mal la ruta de escape y hacer que se queden atrapadas en zonas estrechas del escenario[cite: 105].</li>
 </ul>
 
-<h2>3. Guías de estilo y Convenciones</h2>
+<h2>3. Reglas de Programación</h2>
 <ul>
-    <li><strong>Gestión de Estados:</strong> Las transiciones de la máquina de estados contarán con histéresis deliberada (añadiendo márgenes a los radios de detección) para evitar el <em>flickering</em> o parpadeo constante entre estados.</li>
-    <li><strong>Registro Lazy:</strong> El sistema de alimentación (GrassCell) utilizará registros <em>lazy</em>; es decir, no se reservará una celda de pasto hasta que la oveja llegue físicamente a ella, para prevenir <em>deadlocks</em> lógicos.</li>
+    <li><strong>Márgenes de decisión:</strong> Las ovejas tendrán un margen de tolerancia antes de cambiar de acción. Esto evita que parezca que están "parpadeando" o dudando todo el rato entre huir y comer[cite: 102].</li>
+    <li><strong>Reserva de comida en el último momento:</strong> Para evitar que dos ovejas se bloqueen intentando comer del mismo sitio de hierba, no se "reservarán" el sitio hasta que lleguen físicamente a él[cite: 104].</li>
 </ul>
 
-<h2>4. Librerías externas</h2>
-<p><em>(Actualmente el proyecto depende íntegramente de los paquetes base de físicas y navegación NavMesh proporcionados nativamente por el motor).</em></p>
+<h2>4. Herramientas Externas</h2>
+<p><em>(Actualmente el proyecto solo utiliza las herramientas de movimiento y físicas que vienen incluidas de fábrica en el motor del juego)</em>[cite: 105].</p>
 
-<h2>5. Organización de código (Arquitectura)</h2>
-<p>La IA está modularizada en dos responsabilidades claramente separadas:</p>
+<h2>5. Organización de la Inteligencia Artificial</h2>
+<p>La mente del rebaño está dividida en dos partes separadas para que el código sea limpio[cite: 102]:</p>
 <ul>
-    <li><code>FlockManager</code>: Actúa como el cerebro colectivo. Gestiona datos globales, cálculo del centroide y el <em>spawn</em> general.</li>
-    <li><code>SheepAgent</code>: Contiene la máquina de estados finitos (FSM) de cada oveja y la lógica de variables individuales continuas. Su FSM oscila entre <em>Grazing</em>, <em>Flocking</em> y <em>Fleeing</em>.</li>
+    <li><strong>El Cerebro del Grupo (FlockManager):</strong> Se encarga de saber hacia dónde va el grupo en general y hace aparecer a las ovejas en el mapa[cite: 102].</li>
+    <li><strong>El Cerebro Individual (SheepAgent):</strong> Controla a cada oveja por separado. Decide si esa oveja en concreto debe pastar, seguir al resto o salir huyendo[cite: 102].</li>
 </ul>
 
-<h2>6. Política de ramas (git)</h2>
-<p><em>(Sección genérica reservada para establecer políticas de Trunk-based development o GitFlow a medida que el equipo comience la producción de código).</em></p>
+<h2>6. Política de Trabajo en Equipo (Ramas y Git)</h2>
+<p><em>(Aquí se definirán las normas sobre cómo los programadores subirán sus cambios al proyecto común sin borrar el trabajo de los demás).</em></p>
 
-<h2>7. Presupuesto de performance</h2>
-<p>Debido al problema algorítmico <em>O(n²)</em> en la función <code>CalculateBoids()</code>, el límite de rendimiento actual se sitúa en <strong>~80 ovejas simultáneas</strong>. Para escalar a rebaños mayores, se estipula la necesidad técnica de implementar optimizaciones mediante <em>Spatial Hashing</em> o el uso de <code>Physics.OverlapSphere</code>.</p>
+<h2>7. Límites de Rendimiento (Presupuesto)</h2>
+<p>Por culpa de los cálculos matemáticos del rebaño, ahora mismo el juego solo soporta <strong>unas 80 ovejas a la vez</strong> de forma fluida[cite: 102]. Para tener rebaños más grandes, habrá que programar técnicas avanzadas que dividan el mapa en cuadrículas invisibles para aligerar la carga del procesador[cite: 106].</p>
 
-<h2>8. Método de entrega de builds</h2>
-<p><em>(Sección reservada para documentar las pipelines de CI/CD aplicadas al proyecto Unity).</em></p>
+<h2>8. Entrega de Versiones</h2>
+<p><em>(Aquí se explicará cómo se generarán versiones jugables automáticas para que los </em>testers<em> puedan probar el juego regularmente).</em></p>
 
 <h2>9. Versionado</h2>
-<p><em>(Versión actual del documento conceptual: 1.0. Las versiones de software se establecerán al alcanzar los hitos jugables mínimos).</em></p>
+<p><em>(Este documento es la versión 1.0. Los números de versión del juego irán avanzando según vayamos teniendo cosas que se puedan jugar de verdad).</em></p>
 
-<h2>10. Plataforma y requisitos</h2>
-<p>Las plataformas de destino se encuentran <strong>por definir</strong>. El rendimiento dependerá directamente de la optimización lograda sobre los cálculos de la IA del rebaño.</p>
+<h2>10. Plataforma y Requisitos</h2>
+<p>Todavía <strong>no se ha decidido</strong> en qué consolas o aparatos (PC, Switch, móviles) saldrá el juego[cite: 96]. Dependerá de cuánto logremos optimizar la inteligencia de las ovejas para que el juego no se quede pillado en aparatos menos potentes[cite: 96].</p>
 
-<h2>11. Elección de engine</h2>
-<p>Se ha elegido <strong>Unity (C#)</strong> debido a la robustez y facilidad de iteración que proporciona su sistema NavMesh integrado y el manejo de fuerzas físicas aplicadas a agentes autónomos.</p>
+<h2>11. Elección del Motor de Juego</h2>
+<p>Se ha elegido <strong>Unity</strong> porque tiene herramientas integradas muy buenas para que los personajes esquiven obstáculos por el mapa y porque maneja muy bien las fuerzas físicas que necesitamos para los empujones entre ovejas[cite: 96, 105].</p>
 
-<h2>12. Secciones específicas: Sistema de Comportamiento IA (Arousal & Flocking)</h2>
+<h2>12. Detalles Especiales: Cómo funciona la mente de las ovejas</h2>
 <ul>
-    <li><strong>Arousal (Excitación):</strong> Variable continua que regula la emoción de la oveja. Sube rápidamente ante el peligro y desciende lentamente, simulando memoria de miedo. Además, se contagia socialmente entre ovejas cercanas.</li>
-    <li><strong>Fuerzas Adicionales Boids:</strong> Al clásico Flocking (Separación, Alineación, Cohesión) se han sumado fuerzas customizadas como <em>DensityStress</em> (rechazo a la aglomeración cuando hay pánico) y <em>Anti-Split</em> (red de seguridad magnética que evita que las ovejas se separen definitivamente del centroide).</li>
-    <li><strong>Sistema de Lobos:</strong> El comportamiento de los depredadores está diseñado para aproximarse desde los bordes del mapa. Su generación (<em>spawn</em>) no será aleatoria, sino estrictamente controlada mediante <em>triggers</em> narrativos y temporizadores programables.</li>
+    <li><strong>Nivel de Nerviosismo:</strong> Cada oveja tiene un medidor interno de miedo. Sube muy rápido si hay peligro, pero baja despacio (como si se quedaran asustadas un rato)[cite: 103]. Además, si una oveja se asusta, contagia el miedo a las que tiene cerca[cite: 103].</li>
+    <li><strong>Reglas de movimiento de grupo:</strong> Aparte de las típicas reglas de seguirse y mantener las distancias, hemos añadido una regla de <em>Agobio</em> (se alejan más entre ellas si están muy asustadas y apretadas) y una de <em>Imán</em> (para evitar que una oveja se pierda y se separe para siempre del rebaño)[cite: 103, 104].</li>
+    <li><strong>Aparición de los Lobos:</strong> Los lobos no aparecerán al azar. Saldrán desde los bordes del mapa en momentos muy concretos diseñados por nosotros, para crear tensión exactamente cuando queremos que ocurra[cite: 106].</li>
 </ul>
